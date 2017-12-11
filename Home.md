@@ -1,15 +1,11 @@
-# Project Name
+# Sense and Snap Hardware files
 ----------------------------
-|Content||
+|Projects||
 |:------|---------:|
-|[Acknowledgement]()||
-|[Block Diagram](https://)|Describing the whole project and its flow in blocks|
-|[Circuit Diagram](https://)||
-|[Program](https://)|if available|
-|[Calculations](https://)||
-|[Observations](https://)||
-|[Conclusion](https://)||
-|[References](https://)|links|
-
-## Acknowledgement
-The project "" version ""  is being developed by <> under the guidance of <>. All the study, research and development is done here at Appiko.
+|[detect_rev1]()||
+|[kicad_lib](https://)|contains global library for all projects|
+|[sense_rev2](https://)||
+|[sense_rev3](https://)||
+|[snap_rev1](https://)||
+|[snap_rev2](https://)||
+|[snap_rev3](https://)||
