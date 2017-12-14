@@ -8,7 +8,7 @@ As you can see in figure 1 above, the sense_rev3 is a PIR sensor whose output go
 We are using two 1.2 Volts, that is 2.4 Volts supply, to power up the sense unit.
 These batteries have a capacity of 2100mAh, and will last for many months based on the current consumption calculations.
 
-The PIR sensor needs a supply of 2-15V to function properly, and the MDBT42Q module can be supplied with 2.6 - 3.6V.
+The PIR sensor needs a supply of 2.2-15V to function properly, and the MDBT42Q module can be supplied with 1.7 - 3.6V.
 We are using a MOSFET, "TSM2301" for reverse current protection.
 
 ### PIR Sensor
