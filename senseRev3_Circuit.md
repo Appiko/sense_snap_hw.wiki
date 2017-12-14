@@ -19,3 +19,8 @@ Now, the output signal, OUT_A is send to the second stage of the op-amp architec
 
 As for filtering, the low and high cut-off frequencies respectively are 0.338 Hz (flow2 = 1/(2 x π x R5 x C3)) and 15.063 Hz (fhigh2 = 1/(2 x π x R7 x C5)). The gain of this stage is -31.91 (Gain2 = -R7/R5).
 In this stage, we use a 1.2V signal achieved from the voltage divider (R1 & R2) across the 2.4V supply voltage, as a reference voltage for the op-amp.
+At the output of TLV8802 R6 (Riso) provides capacitive isolation (since TLV8802 cannot drive capacitive loads directly) and, combined with C6, form the output filter and ADC reservoir capacitor to drive the ADC. Finally the properly conditioned AMP_Signal is send to the MDBT42Q module's analog pin.
+
+The MDBT42Q BLE module based on Nordic Semiconductor's nRF52832 SoC, which has GPIO, I2C, SPI, UART, I2S, PWM and ADC interfaces for connecting sensors and peripherals. So, we are using the GPIO, ADC, I2C and SPI interfaces for communicating with the PIR sensor, RGB LED, a momentary push button and an audio jack.
+
+The PIR sensor outputs are given to analog pins of the module for ADC sampling, which is done at a 20 Hz sampling rate.
