@@ -23,4 +23,4 @@ At the output of TLV8802 R6 (Riso) provides capacitive isolation (since TLV8802 
 
 The MDBT42Q BLE module based on Nordic Semiconductor's nRF52832 SoC, which has GPIO, I2C, SPI, UART, I2S, PWM and ADC interfaces for connecting sensors and peripherals. So, we are using the GPIO, ADC, I2C and SPI interfaces for communicating with the PIR sensor, RGB LED, a momentary push button and an audio jack.
 
-The PIR sensor outputs are given to analog pins of the module for ADC sampling, which is done at a 20 Hz sampling rate.
+The PIR sensor outputs are given to analog pins of the module for ADC sampling, which is done at a sampling rate of 20 Hz.
