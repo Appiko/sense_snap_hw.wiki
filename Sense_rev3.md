@@ -6,8 +6,8 @@ by _**Shubham Mohapatra**_
 |:------|---------:|
 |[Overview]()||
 |[Block Diagram](https://github.com/Appiko/sense_snap_hw/wiki/senseRev3_Block-Diagram)|Describing the whole project and its flow in blocks|
-|[The Circuit](https://github.com/Appiko/sense_snap_hw/wiki/senseRev3_Circuit)||
-|[Observations](https://)||
+|[The Circuit](https://github.com/Appiko/sense_snap_hw/wiki/senseRev3_Circuit)|Explaining different part of the circuit|
+|[Sensor Setup](https://)|steps to setup the sense_rev3 board and other components in the enclosure|
 |[Conclusion](https://)||
 |[References](https://)|links|
 
