@@ -1,6 +1,6 @@
 ## **Block Diagram**
-image
-title:
+![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Images/Sense_rev3_Block%20Diagram.jpg)
+Fig. 1: *Sense_rev3 Block Diagram*
 
 ### Power Supply:
 We are using two 1.2 Volts, that is 2.4 Volts supply, to power up the sense unit.
