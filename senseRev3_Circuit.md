@@ -24,3 +24,29 @@ At the output of TLV8802 R6 provides capacitive isolation and combined with C6 f
 The MDBT42Q BLE module based on Nordic Semiconductor's nRF52832 SoC, which has GPIO, I2C, SPI, UART, I2S, PWM and ADC interfaces for connecting sensors and peripherals. So, we are using the GPIO, ADC, I2C and SPI interfaces for communicating with the PIR sensor, RGB LED, a momentary push button and an audio jack.
 
 The PIR sensor outputs are given to analog pins of the module for ADC sampling, which is done at a sampling rate of 20 Hz. 
+We are using the following pins of the MDBT42Q module:
+
+| Pin No. | Name | _Description_ |
+| -------- | -------- | --------- |
+|11,|VDD|Supply|
+|1,12,24,39|GND|Ground|
+|3|Button|Momentary push button|
+|4|LED_BLUE|RGB LED blue|
+|5|LED_RED|RGB LED red|
+|6|LED_GREEN|RGB LED green|
+|7|LED_SENSE||
+|9|DEC|1V3 regulator supply decoupling. Input from DC/DC converter. Output from 1V3 LDO.|
+|10|DCC|DC/DC converter output pin.|
+|13,14|XL1, XL2|Connection to 32.768khz crystal (LFXO)|
+|17|AMP_OFFSET||
+|18|AMP_SIGNAL|Output signal of PIR, after signal conditioning|
+|25|TRIGGER| trigger camera via audio jack|
+|26|FOCUS|focus camera via audio jack|
+|27|JACK_DETECT|to detect if audio jack is connected|
+|31|TX|Digital I/O configurable as Tx pin|
+|37|RX|Digital I/O configurable as Rx pin|
+|32|RESET|Digital I/O configurable as system RESET pin|
+|33|SWDIO|Serial Wire debug I/O for debug and programming|
+|34|SWDCLK|Serial Wire debug clock input for debug and programming|
+|35|GPIO1|General purpose digital I/O 1|
+|36|GPIO2|General purpose digital I/O 2|
