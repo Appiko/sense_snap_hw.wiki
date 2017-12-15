@@ -50,3 +50,4 @@ We are using the following pins of the MDBT42Q module:
 |34|SWDCLK|Serial Wire debug clock input for debug and programming|
 |35|GPIO1|General purpose digital I/O 1|
 |36|GPIO2|General purpose digital I/O 2|
+|2,15,16,19,20,21,22,23,28,29,30,38,40,41|NC| - |
