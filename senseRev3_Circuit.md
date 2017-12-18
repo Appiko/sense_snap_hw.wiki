@@ -21,9 +21,11 @@ As for filtering, the low and high cut-off frequencies respectively are 0.338 Hz
 In this stage, we use a 1.2V signal achieved from the voltage divider (R1 & R2) across the 2.4V supply voltage, as a reference voltage for the op-amp.
 At the output of TLV8802 R6 provides capacitive isolation and combined with C6 form the output filter and ADC reservoir capacitor to drive the ADC. As per the recommended design guidlines in the datasheet we must add series resistance to the output when driving capacitive loads, particularly cables and ADC inputs. Finally the properly conditioned AMP_Signal is send to the MDBT42Q module's analog pin.
 
-The MDBT42Q BLE module based on Nordic Semiconductor's nRF52832 SoC, which has GPIO, I2C, SPI, UART, I2S, PWM and ADC interfaces for connecting sensors and peripherals. So, we are using the GPIO, ADC, I2C and SPI interfaces for communicating with the PIR sensor, RGB LED, a momentary push button and an audio jack.
+The _**MDBT42Q BLE module**_ is based on Nordic Semiconductor's nRF52832 SoC, which has GPIO, I2C, SPI, UART, I2S, PWM and ADC interfaces for connecting sensors and peripherals. So, we are using the GPIO, ADC, I2C and SPI interfaces for communicating with the PIR sensor, RGB LED, a momentary push button and an audio jack.
 
-The PIR sensor outputs are given to analog pins of the module for ADC sampling, which is done at a sampling rate of 20 Hz. 
+The PIR sensor outputs are given to analog pins of the module for ADC sampling, which is done at a sampling rate of 20 Hz.
+
+
 We are using the following pins of the MDBT42Q module:
 
 | Pin No. | Name | _Description_ |
@@ -51,3 +53,16 @@ We are using the following pins of the MDBT42Q module:
 |35|GPIO1|General purpose digital I/O 1|
 |36|GPIO2|General purpose digital I/O 2|
 |2,15,16,19,20,21,22,23,28,29,30,38,40,41|NC| - |
+
+* The VDD pin is directly powered through the AA batteries.
+* The RGB LED's Red, Blue and Green anodes are connected to GPIO pins 5,4,6 respectively.
+* LED_SENSE is for 
+
+![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Images/LC%20Filter.JPG)
+* DEC and DCC pins are connected with an external LC filter for using the [Internal DC/DC regulator](http://infocenter.nordicsemi.com/topic/com.nordic.infocenter.nrf52832.ps.v1.1/power.html?cp=2_1_0_17_0#topic). Using the DC/DC regulator will reduce current consumption compared to when using the LDO regulator.
+* XL1 and XL2 are connected to a low frequency crystal of 32.768 kHz frequency. Capacitors used are of "8pF", whose calculations are better explained [here](https://devzone.nordicsemi.com/question/24030/capacitors-for-16mhz-xtal/).
+
+![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Images/Audio_Jack.JPG)
+* TRIGGER, FOCUS and JACK_DETECT pins are for the audio jack. JACK_DETECT can determine if the camera is connected to Sense_rev3 or not. FOCUS is for auto focusing on whatever animal/object is detected by the sensor and TRIGGER takes a snap! and captures images or record a video.
+
+* **TX, RX, RESET, SWDIO, SWDCLK, GPIO1 and GPIO2** are designed to be used for debugging or programming the nRF controller. We will be using a Pogo-programmer for connecting to these pins.
