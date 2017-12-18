@@ -1,7 +1,17 @@
 ## Sensor Setup
 
-After getting the PCB manufactured and assembled, we need to set it up in the enclosure, G256 (from *Gainta Enclosures*). This enclosure is selected because it is small in size, rugged and easily available. We prepared the enclosure by cutting a rectangular opening on the front for the Fresnel lens and two holes in the bottom side for the Button and the Audio Jack, as you can see in the image below.
+After getting the PCB manufactured and assembled, we need to set it up in the enclosure, G256 (from *Gainta Enclosures*). This enclosure is selected because it is small in size, rugged and easily available. You can find the G256 CAD file [here](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Datasheets/G366_G256.pdf). We prepared the enclosure by cutting a rectangular opening on the front for Fresnel lens and two holes in the bottom side for the push button and the audio jack, as you can see in the image below.
+
 image:
 
-You can find the G256 CAD file [here](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Datasheets/G366_G256.pdf).
 
+image:
+
+As you can see in the above image, we need the Fresnel lens and PIR sensor to be 25mm apart, as the focal length of Fresnel lens is 25mm, from its [datasheet](http://www.jvs.de/Carclo_Fresnel/Data_Sheets/Aug2016_new/16_08_16_PIR_PF_11_HC_Rev16_8_16.pdf).
+So, keeping all the different heights inside the enclosure in mind, we need to provide spacers of 18.40mm for the PCB or a height support of 9.40mm between the AA battery holder and the PCB board. This will give most precise and accurate readings of the PIR sensor.
+
+The AA battery holder will be attached to the bottom of the enclosure or on the bottom of PCB with some hot glue.
+We will need M3 screws to attach the PCB to the enclosure.
+We will use Molex connectors for connecting the AA batteries(two pins), push button(two pins) and audio jack(four pins) to the PCB.
+
+After setting up the PCB and Fresnel lens in the enclosure it's time to test the Sense_rev3 board by keeping it at a constant position and moving the target object at different distances and heights from the sensor.
