@@ -45,7 +45,7 @@ We are using the following pins of the MDBT42Q module:
 |9|DEC|1V3 regulator supply decoupling. Input from DC/DC converter. Output from 1V3 LDO.|
 |10|DCC|DC/DC converter output pin.|
 |13,14|XL1, XL2|Connection to 32.768khz crystal (LFXO)|
-|17|AMP_OFFSET||
+|17|AMP_OFFSET|DC part of output signal|
 |18|AMP_SIGNAL|Output signal of PIR, after signal conditioning|
 |25|TRIGGER| trigger camera via audio jack|
 |26|FOCUS|focus camera via audio jack|
@@ -71,3 +71,4 @@ We are using the following pins of the MDBT42Q module:
 * TRIGGER, FOCUS and JACK_DETECT pins are for the audio jack. JACK_DETECT can determine if the camera is connected to Sense_rev3 or not. FOCUS is for autofocusing on whatever animal/object is detected by the sensor and TRIGGER takes a snap! and captures images or record a video.
 
 * **TX, RX, RESET, SWDIO, SWDCLK, GPIO1 and GPIO2** are designed to be used for debugging or programming the nRF controller. We will be using a Pogo-programmer for connecting to these pins.
+TX and RX are for communicating the controller with the computer.
