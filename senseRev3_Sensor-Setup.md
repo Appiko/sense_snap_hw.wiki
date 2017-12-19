@@ -4,13 +4,14 @@ After getting the PCB manufactured and assembled, we need to set it up in the en
 
 image:
 
+![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Images/Sense_rev3_Enclosure.png)
 
-image:
-
-As you can see in the above image, we need the Fresnel lens and PIR sensor to be 25mm apart, as the focal length of Fresnel lens is 25mm, from its [datasheet](http://www.jvs.de/Carclo_Fresnel/Data_Sheets/Aug2016_new/16_08_16_PIR_PF_11_HC_Rev16_8_16.pdf).
+As you can see in the above image, we need the Fresnel lens and PIR sensor to be 25mm apart, as the focal length of Fresnel lens is 25mm, as mentioned in their datasheets, [PF 11HC](http://www.jvs.de/Carclo_Fresnel/Data_Sheets/Aug2016_new/16_08_16_PIR_PF_11_HC_Rev16_8_16.pdf) and [PF 11LR](http://www.jvs.de/Carclo_Fresnel/Data_Sheets/Aug2016_new/16_08_16_PIR_PF_11_LR_Rev16_8_16.pdf).
 So, keeping all the different heights inside the enclosure in mind, we need to provide spacers of 18.40mm for the PCB or a height support of 9.40mm between the AA battery holder and the PCB board. This will give most precise and accurate readings of the PIR sensor.
 
-The AA battery holder will be attached to the bottom of the enclosure or on the bottom of PCB with some hot glue.
+![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Images/Sense_rev3_Enclosure_Top_Side.png)
+
+The [AA battery](http://www.gainta.com/pdf/gsn_32_2.pdf) holder will be attached to the bottom of the enclosure or on the bottom of PCB with some adhesive or hot glue.
 We will need M3 screws to attach the PCB to the enclosure.
 We will use Molex connectors for connecting the AA batteries(two pins), push button(two pins) and audio jack(four pins) to the PCB.
 
