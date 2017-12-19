@@ -30,11 +30,11 @@ The RGB LEDs come into picture when the sensor module is being configured by the
 
 ### Amplifier with Band Pass Filter
 To detect the PIR output a two-stage architecture based on op-amp is used to condition the output signal of PIR sensor. 
-This helps us get the output signal in our required frequency range, that is 2Hz to 10Hz, and also amplifies the output signal.
+This helps us get the output signal in a required frequency range and also amplifies the output signal.
 
 
 ### BLE Module: MDBT42Q
-The BLE Module is in sleep mode and gets activated only when there is an output from the PIR sensor. 
+The MDBT42Q Module is always in sleep mode and gets activated only when there is an output from the PIR sensor. 
 It sends the information to another BLE module/s on the Snap unit or other Sense units, based on the requirement scenario.
 
 ### Audio Jack
