@@ -28,10 +28,10 @@ Finally, the properly conditioned AMP_SIGNAL is sent to the MDBT42Q module's ana
 ![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Images/U2.JPG)
 
 
-The _**MDBT42Q BLE module**_ is based on Nordic Semiconductor's nRF52832 SoC, which has GPIO, I2C, SPI, UART, I2S, PWM and ADC interfaces for connecting sensors and peripherals. So, we are using the GPIOs and ADCs for communicating with the PIR sensor, RGB LED, a momentary push button and an audio jack.
+The [_**MDBT42Q BLE module**_](http://statics3.seeedstudio.com/assets/file/bazaar/product/MDBT42Q-Version_B.pdf) is based on Nordic Semiconductor's nRF52832 SoC, which has GPIO, I2C, SPI, UART, I2S, PWM and ADC interfaces for connecting sensors and peripherals. So, we are using the GPIOs and ADCs for communicating with the PIR sensor, RGB LED, a momentary push button and an audio jack.
 
 The PIR sensor outputs are given to analog pins of the module for ADC sampling, which is done at a sampling rate of 20 Hz.
-
+As the output of PIR sensors will be at very low frequencies(less than 10Hz), according to Nyquist's Theorem the sampling frequency should be more than or equal to the double of that frequency( fs(20Hz) >= 2*fm ).
 
 We are using the following pins of the MDBT42Q module:
 
@@ -63,15 +63,15 @@ We are using the following pins of the MDBT42Q module:
 |2,15,16,19,20,21,22,23,28,29,30,38,40,41|NC| - |
 
 * The VDD pin is directly powered by the AA batteries.
-* The RGB LED's Red, Blue and Green anodes are connected to GPIO pins 5,4,6 respectively.
+* The [RGB LED's](http://www.farnell.com/datasheets/2046473.pdf?_ga=2.68655569.1530433443.1513757960-763330223.1513757960) Red, Blue and Green anodes are connected to GPIO pins 5,4,6 respectively.
 * LED_SENSE is for using the LED as a photodiode to find if it's day or night outside. We can use an LED as a photodiode by measuring the voltage across it when it's exposed to external light.
 
 ![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Images/LC%20Filter.JPG)
 * DEC and DCC pins are connected with an external LC filter for using the [Internal DC/DC regulator](http://infocenter.nordicsemi.com/topic/com.nordic.infocenter.nrf52832.ps.v1.1/power.html?cp=2_1_0_17_0#topic). Using the DC/DC regulator will reduce current consumption compared to when using the LDO regulator.
-* XL1 and XL2 are connected to a low-frequency crystal of 32.768 kHz frequency. Capacitors used are of "8pF", whose calculations are better explained [here](https://devzone.nordicsemi.com/question/24030/capacitors-for-16mhz-xtal/).
+* XL1 and XL2 are connected to a low-frequency [crystal ](http://mercuryunited.com/pdf/t38G26G15G_32768.pdf) of 32.768 kHz frequency. Capacitors used are of "8pF", whose calculations are better explained [here](https://devzone.nordicsemi.com/question/24030/capacitors-for-16mhz-xtal/).
 
 ![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Images/Audio_Jack.JPG)
-* TRIGGER, FOCUS and JACK_DETECT pins are for the audio jack. JACK_DETECT can determine if the camera is connected to Sense_rev3 or not. FOCUS is for autofocusing on whatever animal/object is detected by the sensor and TRIGGER takes a snap or record a video. This is done by pulling these pins LOW as they are active-high.
+* TRIGGER, FOCUS and JACK_DETECT pins are for the [audio jack](http://www.mouser.com/ds/2/18/55010544001110_acjx-mv35-x-771215.pdf). JACK_DETECT can determine if the camera is connected to Sense_rev3 or not. FOCUS is for autofocusing on whatever animal/object is detected by the sensor and TRIGGER takes a snap or record a video. This is done by pulling these pins LOW as they are active-high.
 As you can see in the above figure, initially, JACK_DETECT and FOCUS are internally shorted. We pull the FOCUS pin low and when a male audio jack is inserted FOCUS and JACK_DETECT are disconnected. So we need to pull JACK_DETECT high with a pull-up resistor(R13). So, when JACK_DETECT is read HIGH it means the male audio jack is connected.
 
 * **TX, RX, RESET, SWDIO, SWDCLK, GPIO1 and GPIO2** are designed to be used for debugging or programming the nRF controller. We will be using a Pogo-programmer for connecting to these pins.
