@@ -4,27 +4,29 @@
 
 The PIR sensor works properly with a supply of 2.2 - 15V range. We have three PIR sensors in line which will all be tested with sense_rev3: 
 * [LHI968](http://www.excelitas.com/downloads/LHi%20968%20PYD%201398%20-%20High-End%20Pyro.pdf)
-* [D204B](https://radiodetali.com/media/catalog/product/d/2/d204b.pdf)
-* [KP506B](http://www.datasheetspdf.com/datasheet/download.php?id=1089173)
+* [D204B](https://radiodetali.com/media/catalog/product/d/2/d204b.pdf)*
+* [KP506B](http://en.salens.cn/upfiles/file/pir/KP506B.pdf)
 
-So, our power source, two AA batteries is sufficient for operating it. If there's any motion detected by the PIR, in the detection zone (as per the Fresnel Lens configurations), it generates an output signal on the Vout pin. We use a bias resistor, R8, for controlling the amount of current we are allowing to the op-amp.
+So, our power source, two AA batteries is sufficient for operating it. If there's any motion detected by the PIR, in the detection zone (as per the Fresnel Lens configurations), it generates an output signal on the Vout pin. We use a bias resistor, R8, required for the sensor.
 
-The signal PIR_OUT goes through a two-stage architecture based on opamps for signal conditioning. We are using TLV8802, which is an ultra-low-power operational amplifier IC with two op-amps inbuilt. 
+The signal PIR_OUT goes through a two-stage architecture based on opamps for signal conditioning. We are using [TLV8802](http://www.ti.com/lit/ds/symlink/tlv8802.pdf), which is an ultra-low-power operational amplifier IC with two op-amps inbuilt. 
 
 ![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Images/OP_AMP.JPG)
 
 **_Two-stage Architecture for detecting Motion_**
 
-The first stage amplifies the signal. It cancels the DC part of the signal and filters the high-frequency noise that could lead to false detections. 
-R3 and C2 perform as a low pass filter with cut-off frequency of 15.063Hz (fhigh1 = 1/(2 x π x R3 x C2)).
-The second filter is used to reject the DC part of the signal. R4 and C4 perform a high pass filter that has a cut-off frequency of 0.338 Hz (flow1 = 1/(2 x π x R4 x C4)). 
+Both stages of op-amp are similar to each other. The signal undergoes amplification and filtering in both stages. It cancels the DC part of the signal and filters the high-frequency noise that could lead to false detections. In both cases an active band-pass filter with a lower cut-off frequency of 0.338Hz(flow1 = 1/(2 x π x R4 x C4), flow2 = 1/(2 x π x R5 x C3)) and high cut-off frequency of 15.063Hz(fhigh1 = 1/(2 x π x R3 x C2), fhigh2 = 1/(2 x π x R7 x C5)) filters the signal.
+
 The stage gain is 31.91 (Gain1 = 1 + R3/R4). This amplification allows a usable signal that is higher than the noise level.
 
-Now, the output signal, OUT_A is sent to the second stage of the op-amp architecture. It undergoes filtering and amplification at this stage.
+For the second stage, we use a 1.2V signal achieved from the voltage divider (R1 & R2) across the 2.4V supply voltage, as a reference voltage for the op-amp. This helps the output signal to complete one whole cycle from 0V to 1.2V range.
+At the output of [TLV8802](http://www.ti.com/lit/ds/symlink/tlv8802.pdf), R6 provides capacitive isolation and combined with C6 form the output filter and ADC reservoir capacitor to drive the ADC. As per the recommended design guidelines in the datasheet, we must add series resistance to the output when driving capacitive loads, particularly cables and ADC inputs.
 
-As for filtering, the low and high cut-off frequencies respectively are 0.338 Hz (flow2 = 1/(2 x π x R5 x C3)) and 15.063 Hz (fhigh2 = 1/(2 x π x R7 x C5)). The gain of this stage is -31.91 (Gain2 = -R7/R5).
-In this stage, we use a 1.2V signal achieved from the voltage divider (R1 & R2) across the 2.4V supply voltage, as a reference voltage for the op-amp.
-At the output of TLV8802 R6 provides capacitive isolation and combined with C6 form the output filter and ADC reservoir capacitor to drive the ADC. As per the recommended design guidelines in the datasheet, we must add series resistance to the output when driving capacitive loads, particularly cables and ADC inputs. Finally, the properly conditioned AMP_Signal is sent to the MDBT42Q module's analog pin.
+Finally, the properly conditioned AMP_SIGNAL is sent to the MDBT42Q module's analog pin as Vin+ for Differential ADC. For Vin- of the Differential ADC we give the DC offset part of the output signal as AMP_OFFSET as you can see in the schematics above.
+
+
+![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Images/U2.JPG)
+
 
 The _**MDBT42Q BLE module**_ is based on Nordic Semiconductor's nRF52832 SoC, which has GPIO, I2C, SPI, UART, I2S, PWM and ADC interfaces for connecting sensors and peripherals. So, we are using the GPIOs and ADCs for communicating with the PIR sensor, RGB LED, a momentary push button and an audio jack.
 
@@ -35,7 +37,8 @@ We are using the following pins of the MDBT42Q module:
 
 | Pin No. | Name | _Description_ |
 | -------- | -------- | --------- |
-|11,|VDD|Supply|
+|11|VDD|Supply|
+|8|VDD|VDD is supplied to an Analog pin to measure Battery Voltage|
 |1,12,24,39|GND|Ground|
 |3|Button|Momentary push button|
 |4|LED_BLUE|RGB LED blue|
@@ -61,14 +64,15 @@ We are using the following pins of the MDBT42Q module:
 
 * The VDD pin is directly powered by the AA batteries.
 * The RGB LED's Red, Blue and Green anodes are connected to GPIO pins 5,4,6 respectively.
-* LED_SENSE is for 
+* LED_SENSE is for using the LED as a photodiode to find if it's day or night outside. We can use an LED as a photodiode by measuring the voltage across it when it's exposed to external light.
 
 ![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Images/LC%20Filter.JPG)
 * DEC and DCC pins are connected with an external LC filter for using the [Internal DC/DC regulator](http://infocenter.nordicsemi.com/topic/com.nordic.infocenter.nrf52832.ps.v1.1/power.html?cp=2_1_0_17_0#topic). Using the DC/DC regulator will reduce current consumption compared to when using the LDO regulator.
 * XL1 and XL2 are connected to a low-frequency crystal of 32.768 kHz frequency. Capacitors used are of "8pF", whose calculations are better explained [here](https://devzone.nordicsemi.com/question/24030/capacitors-for-16mhz-xtal/).
 
 ![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Images/Audio_Jack.JPG)
-* TRIGGER, FOCUS and JACK_DETECT pins are for the audio jack. JACK_DETECT can determine if the camera is connected to Sense_rev3 or not. FOCUS is for autofocusing on whatever animal/object is detected by the sensor and TRIGGER takes a snap! and captures images or record a video.
+* TRIGGER, FOCUS and JACK_DETECT pins are for the audio jack. JACK_DETECT can determine if the camera is connected to Sense_rev3 or not. FOCUS is for autofocusing on whatever animal/object is detected by the sensor and TRIGGER takes a snap or record a video. This is done by pulling these pins LOW as they are active-high.
+As you can see in the above figure, initially, JACK_DETECT and FOCUS are internally shorted. We pull the FOCUS pin low and when a male audio jack is inserted FOCUS and JACK_DETECT are disconnected. So we need to pull JACK_DETECT high with a pull-up resistor(R13). So, when JACK_DETECT is read HIGH it means the male audio jack is connected.
 
 * **TX, RX, RESET, SWDIO, SWDCLK, GPIO1 and GPIO2** are designed to be used for debugging or programming the nRF controller. We will be using a Pogo-programmer for connecting to these pins.
 TX and RX are for communicating the controller with the computer.
