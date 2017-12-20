@@ -15,20 +15,21 @@ The signal PIR_OUT goes through a two-stage architecture based on opamps for sig
 
 **_Two-stage Architecture for detecting Motion_**
 
-Both stages of op-amp are similar to each other. The signal undergoes amplification and filtering in both stages. It cancels the DC part of the signal and filters the high-frequency noise that could lead to false detections. In both cases an active band-pass filter with a lower cut-off frequency of 0.338Hz(flow1 = 1/(2 x π x R4 x C4), flow2 = 1/(2 x π x R5 x C3)) and high cut-off frequency of 15.063Hz(fhigh1 = 1/(2 x π x R3 x C2), fhigh2 = 1/(2 x π x R7 x C5)) filters the signal.
+Both stages of op-amp are similar to each other. The signal undergoes amplification and filtering in both stages. It cancels the DC part of the signal and filters the high-frequency noise that could lead to false detections. In both cases an active band-pass filter with a lower cut-off frequency of 0.338Hz (f<sub>low1</sub> = 1/(2 x π x R4 x C4), f<sub>low2</sub> = 1/(2 x π x R5 x C3)) and high cut-off frequency of 15.063Hz (f<sub>high1</sub> = 1/(2 x π x R3 x C2), f<sub>high2</sub> = 1/(2 x π x R7 x C5)) filters the signal.
 
-The stage gain is 31.91 (Gain1 = 1 + R3/R4). This amplification allows a usable signal that is higher than the noise level.
+The stage gain is 31.91 (Gain<sub>1</sub> = 1 + R3/R4). This amplification allows a usable signal that is higher than the noise level. And, the overall gain is 1018.25 (Gain<sub>T</sub> = (1 + R3/R4)<sup>2</sup>).
 
-For the second stage, we use a 1.2V signal achieved from the voltage divider (R1 & R2) across the 2.4V supply voltage, as a reference voltage for the op-amp. This helps the output signal to complete one whole cycle from 0V to 1.2V range.
+For the second stage, we use a 1.2V signal achieved from the voltage divider (R1 & R2) across the 2.4V supply voltage, as a reference voltage for the op-amp. This will amplify the signal by 1.2 Volts, allowing the new signal to swing in both positive and negative halves without any losses.
+
 At the output of [TLV8802](http://www.ti.com/lit/ds/symlink/tlv8802.pdf), R6 provides capacitive isolation and combined with C6 form the output filter and ADC reservoir capacitor to drive the ADC. As per the recommended design guidelines in the datasheet, we must add series resistance to the output when driving capacitive loads, particularly cables and ADC inputs.
 
-Finally, the properly conditioned AMP_SIGNAL is sent to the MDBT42Q module's analog pin as Vin+ for Differential ADC. For Vin- of the Differential ADC we give the DC offset part of the output signal as AMP_OFFSET as you can see in the schematics above.
+Finally, the properly conditioned AMP_SIGNAL is sent to the MDBT42Q module's analog pin as Vin+ for Differential ADC. For Vin- of the Differential ADC we give the DC offset of the output signal of the two-stage architecture, i.e., AMP_OFFSET as you can see in the schematics above. The difference between these two signals is fed to the op-amp with a gain of 1/6 (details in the [nRF52810 datasheet](http://infocenter.nordicsemi.com/pdf/nRF52810_PS_v1.1.pdf)) and then samples are collected from this signal by the 12-bit Analog-to-Digital Converter. This ADC uses Successive approximation analog-to-digital converter architecture (SAADC).
 
 
 ![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev3/Images/U2.JPG)
 
 
-The [_**MDBT42Q BLE module**_](http://statics3.seeedstudio.com/assets/file/bazaar/product/MDBT42Q-Version_B.pdf) is based on Nordic Semiconductor's nRF52832 SoC, which has GPIO, I2C, SPI, UART, I2S, PWM and ADC interfaces for connecting sensors and peripherals. So, we are using the GPIOs and ADCs for communicating with the PIR sensor, RGB LED, a momentary push button and an audio jack.
+The [_**MDBT42Q BLE module**_](http://statics3.seeedstudio.com/assets/file/bazaar/product/MDBT42Q-Version_B.pdf) is based on Nordic Semiconductor's nRF52810 SoC, which has GPIO, I2C, SPI, UART, PWM and ADC interfaces for connecting sensors and peripherals. So, we are using the GPIOs and ADCs for communicating with the PIR sensor, RGB LED, a momentary push button and an audio jack.
 
 The PIR sensor outputs are given to analog pins of the module for ADC sampling, which is done at a sampling rate of 20 Hz.
 As the output of PIR sensors will be at very low frequencies(less than 10Hz), according to Nyquist's Theorem the sampling frequency should be more than or equal to the double of that frequency( fs(20Hz) >= 2*fm ).
