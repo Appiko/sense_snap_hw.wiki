@@ -1,4 +1,4 @@
-# SenseRev3_Testing
+# SenseRev4_Testing
 
 We did the testing is three phases:
 1. Circuit Simulation (on Tina-TI software)
