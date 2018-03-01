@@ -42,27 +42,26 @@ We are using the following pins of the MDBT42Q module:
 |11|VDD|Supply|
 |8|VDD|VDD is supplied to an Analog pin to measure Battery Voltage|
 |1,12,24,39|GND|Ground|
-|3|Button|Momentary push button|
-|4|LED_BLUE|RGB LED blue|
-|5|LED_RED|RGB LED red|
-|6|LED_GREEN|RGB LED green|
-|7|LED_SENSE|Light sensor|
+|2|Button|Momentary push button|
+|3|LED_RED|Dual-LED red|
+|4|LED_GREEN|Dual-LED green|
+|5|LED_SENSE|Light sensor|
 |9|DEC|1V3 regulator supply decoupling. Input from DC/DC converter. Output from 1V3 LDO.|
 |10|DCC|DC/DC converter output pin.|
 |13,14|XL1, XL2|Connection to 32.768khz crystal (LFXO)|
 |17|AMP_OFFSET|DC part of output signal|
 |18|AMP_SIGNAL|Output signal of PIR, after signal conditioning|
-|25|TRIGGER| trigger camera via audio jack|
+|27|TRIGGER| trigger camera via audio jack|
 |26|FOCUS|focus camera via audio jack|
-|27|JACK_DETECT|to detect if audio jack is connected|
-|31|TX|Digital I/O configurable as Tx pin|
-|37|RX|Digital I/O configurable as Rx pin|
-|32|RESET|Digital I/O configurable as system RESET pin|
-|33|SWDIO|Serial Wire debug I/O for debug and programming|
-|34|SWDCLK|Serial Wire debug clock input for debug and programming|
-|35|GPIO1|General purpose digital I/O 1|
-|36|GPIO2|General purpose digital I/O 2|
-|2,15,16,19,20,21,22,23,28,29,30,38,40,41|NC| - |
+|25|AUDIO_JACK_IO||
+|34|TX|Digital I/O configurable as Tx pin|
+|31|RX|Digital I/O configurable as Rx pin|
+|35|RESET|Digital I/O configurable as system RESET pin|
+|37|SWDIO|Serial Wire debug I/O for debug and programming|
+|36|SWDCLK|Serial Wire debug clock input for debug and programming|
+|33|GPIO1|General purpose digital I/O 1|
+|32|GPIO2|General purpose digital I/O 2|
+|6,7,15,16,21,22,23,28,29,30,38,40,41|NC| - |
 
 * The VDD pin is directly powered by the AA batteries.
 * The [Dual-LED's](http://www.sunledusa.com/products/spec/XZMDKVG45S.pdf) Red and Green anodes are connected to GPIO pins 3 and 4 respectively.
@@ -73,7 +72,7 @@ We are using the following pins of the MDBT42Q module:
 * XL1 and XL2 are connected to a low-frequency [crystal ](http://mercuryunited.com/pdf/t38G26G15G_32768.pdf) of 32.768 kHz frequency. Capacitors used are of "8pF", whose calculations are better explained [here](https://devzone.nordicsemi.com/question/24030/capacitors-for-16mhz-xtal/).
 
 ![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev4/Images/SenseRev4_AudioJack.PNG)
-* TRIGGER, FOCUS and AUDIO_JACK_IO pins are for the [audio jack](http://www.mouser.com/ds/2/18/55010544001110_acjx-mv35-x-771215.pdf). FOCUS is for autofocusing on whichever animal/object is detected by the sensor and TRIGGER takes a snap or record a video. This is done by pulling these pins LOW as they are active-high. AUDIO_JACK_IO is for any future use.
+* TRIGGER, FOCUS and AUDIO_JACK_IO pins are for the [audio jack](http://www.mouser.com/ds/2/18/55010544001110_acjx-mv35-x-771215.pdf). FOCUS is for autofocusing on whichever animal/object is detected by the sensor and TRIGGER takes a snap or record a video. This is done by pulling these pins LOW, as they are active-high. AUDIO_JACK_IO is for any future use.
 
 ![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev4/Images/SenseRev4_PogoProg.PNG)
 * **TX, RX, RESET, SWDIO, SWDCLK, GPIO1 and GPIO2** are designed to be used for debugging or programming the nRF controller. We will be using a Pogo-programmer for connecting to these pins.
