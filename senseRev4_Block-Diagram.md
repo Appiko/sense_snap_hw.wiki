@@ -1,6 +1,6 @@
 ## **Block Diagram**
-![]()
-                                             *Sense_rev3 Block Diagram*
+![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev4/Images/SenseRev4_Block%20Diagram.png)
+                                             *Sense_rev4 Block Diagram*
 
 As you can see in the figure above, the sense_rev4 is a PIR based motion sensor. When it detects any motion the PIR sensor outputs a signal which undergoes signal conditioning and then to nRF52810 SoC based [MDBT42Q BLE Module](http://www.raytac.com/download/MDBT42/MDBT42Q-Version%20E.PDF) for ADC sampling. The MDBT42Q module then communicates to Snap unit(s) wirelessly or to the DSLR camera through a wire/cable via the audio jack. The objective here is to detect the motion of any wild animal with the PIR sensor and then communicate this information to the camera to take pictures or shoot a video.
 
