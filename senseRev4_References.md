@@ -5,7 +5,3 @@
 * Nordic Semiconductors support for [nRF52810](http://infocenter.nordicsemi.com/pdf/nRF52810_PS_v1.1.pdf).
 * TI Forum [discussion](https://e2e.ti.com/support/amplifiers/precision_amplifiers/f/14/t/631661) about TLV8802 design.
 * Nordic Developer Zone [discussion](https://devzone.nordicsemi.com/question/24030/capacitors-for-16mhz-xtal/) about capacitors of 16MHz XTAL.
-* 
-* 
-* 
-* 
