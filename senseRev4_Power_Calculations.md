@@ -20,8 +20,8 @@ The average value for current consumption is calculated over 5 sec for different
 
 | State  | Average Current Consumption | Unit |
 | :----: |  -------------: | :----- |
-|Advertisement | 20.8301 | mA |
-|Connected | 73.5403 | mA |
+|Advertisement | 7.5449 | mA |
+|Connected | 2.1738 | mA |
 |Sensing with LED feedback | 98.6062 | uA |
 |Sensing without LED feedback | 20.4648 | uA |
 
@@ -36,11 +36,15 @@ I = (conversion factor) * voltage (unit)
 
 #### 1. Advertisement: 
 
-For this uCurrent was set in a mode where it was giving 100mV for every 1mA. So conversion factor will be '0.1' and unit will be 'mA'.
+This is the first state related to Bluetooth communication. Here green and red leds are working along side with BLE(Bluetooth Low Energy) stack. In this state senseRev4 is ready for connection.
+
+For this uCurrent was set in a mode where it was giving 100mV for every 1mA. So conversion factor will be '0.01' and unit will be 'mA'.
 
 ![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev4/Images/SenseRev4_PWR_Calc_Adv_avg_uA.png)
 
 #### 2. Connected:
+
+This is the second state related to Bluetoot communication. Here only green LED is working with BLE stack. In this state senseRev4 is connected and communicating with mobile device.
 
 For this uCurrent was set in mode where it was giving 100mV for every 1mA. So conversion factor will be '0.1' and unit will be 'mA'
 
@@ -48,12 +52,32 @@ For this uCurrent was set in mode where it was giving 100mV for every 1mA. So co
 
 #### 3. Sensing with LED feedback:
 
+This is the default state for senseRev4. Here motion sensor is active. And in first 10 mins if it detects any motion it'll blink the red LED as feedback.
+
 For this uCurrent was set in mode where it was giving 1mV for every 1uA. So conversion factor will be '1' and unit will be 'uA'
 
 ![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev4/Images/SenseRev4_PWR_Calc_Sense_w_led_avg_uA.png)
 
 #### 4. Sensing without LED feedback:
+
+After first 10 mins senseRev4 will not give any feedback and hence it'll not consume as much current as before.
+
 For this uCurrent was set in mode where it was giving 1mV for every 1uA. So conversion factor will be '1' and unit will be 'uA'
 
 ![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev4/Images/SenseRev4_PWR_Calc_Sense_wo_led_avg_uA.png)
 
+#### 5. Sensing only:
+
+This is the mode where senseRev4 will be working most of it's time. Here it's in sensing mode but there is no trigger has occurred. This mode is supposed to consume minimum and almost constant current. So for that we took 2 readings to see the difference. First reading is taken over the time span of 100ms and second is taken over the time span of 1s.
+
+For this uCurrent was set in mode where it was giving 1mV for every 1uA. So conversion factor will be '1' and unit will be 'uA'
+
+###### Sensing for 100ms:
+
+![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev4/Images/SenseRev4_PWR_Calc_Sense_100ms_avg_uA.png)
+
+###### Sensing for 1s:
+
+![](https://github.com/Appiko/sense_snap_hw/blob/master/sense_rev4/Images/SenseRev4_PWR_Calc_Sense_1s_avg_uA.png)
+
+As this can be observed that average current consumption in both the cases is ~18uA. And this was verified using Multi-meter.  
